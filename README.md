@@ -1,10 +1,26 @@
-# Smart-Product-Pricing_Challenge
 
-## Smart Product Pricing Challenge
 
-A machine learning project to predict optimal product prices by leveraging **multimodal data** such as product attributes, text descriptions, and images. The solution integrates feature extraction, regression modeling, and end-to-end ML pipelines for accurate e-commerce price prediction.
+# Smart Product Pricing Challenge
+
+This project solves a product price prediction problem using deep learning and natural language processing.Given noisy e-commerce catalog text, the model predicts the final product price by learning semantic patternsfrom product descriptions and numerical value cues.
+A machine learning project to predict optimal product prices by leveraging multimodal data such as product attributes, text descriptions, and images. The solution integrates feature extraction, regression modeling, and end-to-end ML pipelines for accurate e-commerce price prediction.
+
+
 
 ---
+Problem Statement
+Accurately predicting product prices from unstructured catalog data is a common real-world challenge ine-commerce platforms. This project aims to predict product prices using textual metadata and numeric signalsderived from raw catalog content.
+
+🔹 Dataset
+- 75,000+ training samples
+- Fields include:
+  - catalog_content (raw product text)
+  - image_link
+  - price (target variable)
+- Data is preprocessed to extract:
+  - item_title
+  - price_value (numeric signal extracted from text)
+ 
 
 ## 📌 Project Overview
 
@@ -12,14 +28,35 @@ The objective of this project is to build a predictive system that estimates pro
 
 ---
 
-## 🧠 Key Features
+🔹 Feature Engineering
+- Extracted clean product titles from noisy catalog text using regex
+- Parsed numerical values embedded in descriptions
+- Handled missing values and normalized numeric features
 
-- **Multimodal Learning** using product text and images  
-- **Advanced Feature Extraction** with CLIP embeddings  
-- **Regression-based Pricing Models** for accurate prediction  
-- **Submission-ready Outputs** formatted for evaluation  
-- **Modular and Scalable Codebase**
+🔹 Model Architecture
+The model combines:
+- BERT (bert-base-uncased) for text representation
+- A separate numeric embedding layer for extracted price values
+- Concatenated embeddings passed through a regression head
 
+🔹 Training Details
+- Framework: PyTorch + HuggingFace Transformers
+- Optimizer: AdamW
+- Loss: Mean Squared Error
+- Mixed precision training (AMP)
+- Learning rate warmup and gradient clipping
+- GPU acceleration (Tesla T4)
+
+
+🔹 Results
+- Model trained with validation monitoring
+- Best checkpoint selected based on validation loss
+- Predictions generated for test data
+
+Output
+- Saved trained model and tokenizer
+- Generated submission CSV with predicted prices
+  
 ---
 
 ## 🚀 Getting Started
@@ -29,38 +66,6 @@ The objective of this project is to build a predictive system that estimates pro
 ```bash
 git clone https://github.com/Akshatjain835/Smart-Product-Pricing_Challenge.git
 cd Smart-Product-Pricing_Challenge
-
-2️⃣ Install Dependencies
-pip install -r requirements.txt
-
-3️⃣ Dataset Setup
-
-Place the dataset files inside the data/raw/ directory
-
-Run preprocessing scripts or notebooks to generate cleaned data in data/processed/
-
-4️⃣ Run Training & Evaluation
-
-Use notebooks inside notebooks/ for:
-
-Exploratory Data Analysis
-
-Feature extraction
-
-Model training and testing
-
-📈 Usage
-
-After training:
-
-Generate predictions on the test dataset
-
-Create a CSV file with the format:
-
-sample_id,price
-
-
-Save the file inside the submissions/ folder for evaluation
 
 🛠️ Tech Stack
 
@@ -76,19 +81,5 @@ Pandas & NumPy – Data handling
 
 Matplotlib / Seaborn – Visualization
 
-📊 Results
-
-Model performance metrics can be added here
-
-Visualizations and leaderboard rankings (if applicable)
-
-📝 Contributing
-
-Contributions are welcome!
-Feel free to open issues or submit pull requests for improvements.
-
-📜 License
-
-This project is licensed under the MIT License.
 
 
